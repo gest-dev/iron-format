@@ -1,0 +1,50 @@
+.TH IRONFORMAT 1 "2026-12-17" "IronFormat 0.1.4" "Comandos do usuário"
+.SH NOME
+ironformat \- conversor e editor multimídia local
+.SH SINOPSE
+.B ironformat
+.RI [ arquivo ...]
+.br
+.B ironformat \-\-diagnose
+.RB [ \-\-json ]
+.br
+.B ironformat \-\-version
+|
+.B \-\-help
+.SH DESCRIÇÃO
+O IronFormat converte e edita vídeo, áudio, imagens, PDF e documentos,
+arquivos compactados, discos sem DRM, grava a tela e baixa mídia autorizada,
+tudo localmente. Sem argumentos, abre a interface gráfica; arquivos passados
+na linha de comando são carregados na tela inicial.
+.SH OPÇÕES
+.TP
+.B \-\-diagnose
+Verifica motores, codecs, GPU, idiomas de OCR e unidades ópticas sem abrir a
+interface. Código de saída 0 quando pronto; 3 quando faltam ferramentas
+essenciais.
+.TP
+.B \-\-json
+Com \-\-diagnose, imprime o relatório em JSON.
+.TP
+.B \-\-version
+Mostra a versão.
+.TP
+.B \-\-help
+Mostra a ajuda.
+.SH ARQUIVOS
+.TP
+.I ~/.config/ironformat
+Configurações.
+.TP
+.I ~/.local/share/ironformat
+Banco de fila, histórico e presets; logs por tarefa.
+.TP
+.I ~/.cache/ironformat
+Miniaturas e prévias.
+.SH NOTAS
+O IronFormat não deve ser executado como root.
+.SH VEJA TAMBÉM
+.BR ffmpeg (1),
+.BR magick (1),
+.BR qpdf (1),
+.BR tesseract (1)

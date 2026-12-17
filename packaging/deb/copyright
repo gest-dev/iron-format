@@ -1,0 +1,22 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: IronFormat
+Upstream-Contact: GestDev (contato oficial pendente de definição)
+
+Files: *
+Copyright: 2026 GestDev
+License: other
+ A licença do código do IronFormat ainda não foi definida pelo proprietário.
+ Até que seja definida, todos os direitos são reservados à GestDev.
+
+Files: usr/lib/IronFormat/gstreamer-1.0/*
+Copyright: Tauri Programme within The Commons Conservancy
+License: MIT or Apache-2.0
+ Plugin GStreamer do Tauri para o asset protocol. Veja
+ /usr/share/doc/ironformat/THIRD_PARTY_NOTICES.txt.
+
+Comment:
+ Motores externos (FFmpeg, ImageMagick, Poppler, QPDF, Ghostscript, Tesseract,
+ LibreOffice, 7-Zip, libarchive, cdparanoia, GStreamer, yt-dlp, ExifTool) NÃO
+ são incluídos neste pacote: são dependências APT com licenças próprias.
+ Bibliotecas Rust e JavaScript incorporadas ao executável estão listadas em
+ /usr/share/doc/ironformat/THIRD_PARTY_NOTICES.txt.

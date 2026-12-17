@@ -1,0 +1,40 @@
+ironformat (0.1.4) unstable; urgency=medium
+
+  * Gravação: o som do computador vem de todas as saídas (ou da escolhida),
+    não só da saída padrão. Corrige áudio de navegador ausente.
+
+ -- GestDev <maintainer-pendente@invalid>  Thu, 17 Dec 2026 11:00:00 -0300
+
+ironformat (0.1.3) unstable; urgency=medium
+
+  * Corrige a detecção de dispositivos do FFmpeg 8 (pulse/x11grab), que
+    desativava "Gravar o som do computador".
+
+ -- GestDev <maintainer-pendente@invalid>  Thu, 17 Dec 2026 10:00:00 -0300
+
+ironformat (0.1.2) unstable; urgency=medium
+
+  * Fila: tarefas adicionadas aguardam o usuário iniciar (individualmente
+    ou "Converter todas"); "Converter agora" inicia na hora.
+  * Gravação de tela no Wayland não depende mais do h264parse.
+  * Microfone e áudio do sistema mixados numa única faixa estéreo.
+  * Depends: pulseaudio-utils (pactl lista microfones e o monitor do sistema).
+
+ -- GestDev <maintainer-pendente@invalid>  Thu, 17 Dec 2026 09:00:00 -0300
+
+ironformat (0.1.1) unstable; urgency=medium
+
+  * Novo logotipo original (porca sextavada aço/ciano com setas de conversão)
+    no ícone do sistema e na interface.
+  * "Converter documento" passa a aceitar PDF: DOCX, ODT, XLSX, ODS, CSV
+    (aproximados), TXT, HTML, PNG e JPG.
+
+ -- GestDev <maintainer-pendente@invalid>  Thu, 17 Dec 2026 08:00:00 -0300
+
+ironformat (0.1.0) unstable; urgency=medium
+
+  * Primeira versão de desenvolvimento do IronFormat.
+  * Vídeo, áudio, imagens, PDF/documentos, OCR, compactados, discos,
+    gravação de tela e downloads autorizados com fila persistente.
+
+ -- GestDev <maintainer-pendente@invalid>  Wed, 16 Dec 2026 20:00:00 -0300

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "IronFormat",
+  "mainBinaryName": "ironformat",
+  "version": "../package.json",
+  "identifier": "br.com.gestdev.ironformat",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "IronFormat",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1024,
+        "minHeight": 640,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: asset: http://asset.localhost; media-src 'self' asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost; font-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$CACHE/ironformat/previews/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb"
+    ],
+    "category": "Video",
+    "shortDescription": "Conversor multimídia local: vídeo, áudio, imagens, PDF e arquivos",
+    "longDescription": "IronFormat converte, edita e processa vídeo, áudio, imagens, documentos/PDF e arquivos compactados localmente, sem nuvem e sem telemetria.",
+    "publisher": "GestDev",
+    "copyright": "© GestDev",
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/256x256.png",
+      "icons/512x512.png",
+      "icons/icon.png"
+    ],
+    "linux": {
+      "deb": {
+        "section": "video",
+        "priority": "optional",
+        "depends": [
+          "ffmpeg",
+          "imagemagick",
+          "poppler-utils",
+          "qpdf",
+          "ghostscript",
+          "tesseract-ocr",
+          "tesseract-ocr-por",
+          "tesseract-ocr-eng",
+          "libreoffice-writer-nogui | libreoffice-writer",
+          "libreoffice-calc-nogui | libreoffice-calc",
+          "libreoffice-impress-nogui | libreoffice-impress",
+          "7zip | p7zip-full",
+          "libarchive-tools",
+          "tar",
+          "cdparanoia",
+          "gstreamer1.0-tools",
+          "gstreamer1.0-plugins-base",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-pipewire",
+          "pulseaudio-utils",
+          "xdg-desktop-portal",
+          "yt-dlp",
+          "libimage-exiftool-perl"
+        ],
+        "recommends": [
+          "xdg-desktop-portal-gnome | xdg-desktop-portal-backend",
+          "gstreamer1.0-plugins-ugly",
+          "libheif-plugin-libde265",
+          "libheif-examples"
+        ],
+        "desktopTemplate": "../packaging/desktop/ironformat.desktop.hbs",
+        "changelog": "../packaging/deb/changelog",
+        "files": {
+          "/usr/share/doc/ironformat/THIRD_PARTY_NOTICES.txt": "../docs/THIRD_PARTY_NOTICES.txt",
+          "/usr/share/doc/ironformat/USER_GUIDE.md": "../docs/USER_GUIDE.md",
+          "/usr/share/icons/hicolor/scalable/apps/ironformat.svg": "icons/ironformat.svg"
+        }
+      }
+    }
+  }
+}

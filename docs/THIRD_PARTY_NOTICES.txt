@@ -1,0 +1,57 @@
+IronFormat — Avisos de terceiros
+================================
+
+O IronFormat é um aplicativo próprio da GestDev. A licença do código do
+IronFormat AINDA NÃO FOI DEFINIDA pelo proprietário (pendência registrada em
+docs/STATUS.md); até lá, nenhuma licença é concedida por este arquivo.
+
+MOTORES EXTERNOS (não redistribuídos no pacote ironformat)
+----------------------------------------------------------
+O pacote .deb do IronFormat NÃO inclui binários de terceiros. Os motores abaixo
+são instalados pelo APT a partir dos repositórios oficiais do Ubuntu, como
+pacotes independentes, cada um com sua própria licença (veja
+/usr/share/doc/<pacote>/copyright no seu sistema). O IronFormat apenas os
+executa como processos separados.
+
+  FFmpeg/FFprobe ........ ffmpeg ................... LGPL-2.1+ (o build do Ubuntu habilita
+                                                     componentes GPL, ex.: libx264/libx265)
+  ImageMagick ........... imagemagick .............. Licença ImageMagick (estilo Apache-2.0)
+  Poppler ............... poppler-utils ............ GPL-2 ou GPL-3
+  QPDF .................. qpdf ..................... Apache-2.0
+  Ghostscript ........... ghostscript .............. AGPL-3+
+  Tesseract OCR ......... tesseract-ocr(-por/-eng) . Apache-2.0
+  LibreOffice ........... libreoffice-*-nogui ...... MPL-2.0
+  7-Zip ................. 7zip / p7zip-full ........ LGPL-2.1+ (código unRAR com restrição própria)
+  libarchive/bsdtar ..... libarchive-tools ......... BSD-2-Clause
+  cdparanoia ............ cdparanoia ............... GPL-2+
+  GStreamer ............. gstreamer1.0-* ........... LGPL-2+
+  xdg-desktop-portal .... xdg-desktop-portal ....... LGPL-2.1+
+  yt-dlp ................ yt-dlp ................... Unlicense (domínio público)
+  ExifTool .............. libimage-exiftool-perl ... Artistic ou GPL-1+
+  WebKitGTK ............. libwebkit2gtk-4.1-0 ...... BSD-2-Clause / LGPL-2+
+
+Codecs e patentes: alguns formatos (por exemplo H.264, HEVC, AAC) podem estar
+sujeitos a patentes em determinadas jurisdições. O IronFormat não faz nenhuma
+afirmação sobre a situação de patentes; o uso é responsabilidade do usuário,
+conforme a legislação local.
+
+BIBLIOTECAS INCORPORADAS NO EXECUTÁVEL
+--------------------------------------
+Backend (Rust, 451 crates no build 0.1.0) — predominantemente MIT, Apache-2.0
+ou MIT OR Apache-2.0; também Unicode-3.0, Zlib, BSD-3-Clause, MPL-2.0 (5 crates)
+e Unlicense. Principais: Tauri 2 (MIT/Apache-2.0), Tokio (MIT), Serde
+(MIT/Apache-2.0), rusqlite + SQLite incorporado (MIT; SQLite em domínio
+público), uuid, chrono, thiserror, ashpd (MIT).
+Lista completa: `cargo metadata` em src-tauri/ (ver docs/THIRD_PARTY.md).
+
+Frontend — React (MIT), Lucide (ISC), Tailwind CSS (MIT), @tauri-apps/api e
+plugins (MIT/Apache-2.0).
+
+O texto integral das licenças MIT, Apache-2.0, ISC, MPL-2.0 e BSD está em
+/usr/share/common-licenses/ (quando disponível) ou nos repositórios das
+respectivas bibliotecas.
+
+ARTE
+----
+O ícone do IronFormat é original, criado para este projeto. Nenhuma arte,
+logotipo ou texto de outro software foi utilizado.

@@ -1,0 +1,46 @@
+[package]
+name = "ironformat"
+version = "0.1.4"
+description = "IronFormat — Converta sem limites. Conversor multimídia local para Ubuntu."
+authors = ["GestDev"]
+edition = "2021"
+rust-version = "1.82"
+publish = false
+
+[lib]
+name = "ironformat_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "ironformat"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "sync", "time", "macros", "rt-multi-thread", "io-util", "fs"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+thiserror = "2"
+libc = "0.2"
+base64 = "0.22"
+log = "0.4"
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "screencast"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+strip = "symbols"
+panic = "unwind"

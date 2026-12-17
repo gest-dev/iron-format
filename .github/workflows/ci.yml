@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ["22.04", "24.04", "26.04"]
+    runs-on: ubuntu-latest
+    container: ubuntu:${{ matrix.ubuntu }}
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Dependências do sistema
+        run: |
+          apt-get update
+          apt-get install -y git curl ca-certificates sudo
+      - uses: actions/checkout@v4
+      - name: Node LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rust estável
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Dependências de build e motores
+        run: sh scripts/install-dependencies-ubuntu.sh --yes
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - name: Rust
+        working-directory: src-tauri
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+      - name: Pacote .deb + verificação
+        run: sh scripts/build-release.sh --skip-tests
+      - name: Instalação em ambiente descartável
+        run: |
+          apt-get install -y ./dist/ubuntu-${{ matrix.ubuntu }}/*/ironformat_*.deb
+          ironformat --diagnose
+          sh scripts/smoke-test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ironformat-ubuntu-${{ matrix.ubuntu }}
+          path: dist/
