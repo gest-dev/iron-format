@@ -17,10 +17,18 @@ use ironformat_lib::persistence::db::Db;
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.len() < 3 {
-        eprintln!("uso: convert ENTRADA PASTA_SAIDA SPEC_JSON [SPEC_JSON...]");
+        eprintln!("uso: convert ENTRADA|- PASTA_SAIDA SPEC_JSON [SPEC_JSON...]  (downloads: IRONFORMAT_ALLOW_DOWNLOADS=1)");
         std::process::exit(2);
     }
-    let input = std::fs::canonicalize(&args[0]).expect("entrada inexistente");
+    // "-" = operação sem arquivo de entrada (download, CD).
+    let inputs: Vec<String> = if args[0] == "-" {
+        vec![]
+    } else {
+        vec![std::fs::canonicalize(&args[0])
+            .expect("entrada inexistente")
+            .to_string_lossy()
+            .into()]
+    };
     let out = std::path::PathBuf::from(&args[1]);
     std::fs::create_dir_all(&out).unwrap();
     let out = std::fs::canonicalize(out).unwrap();
@@ -40,7 +48,7 @@ fn main() {
     let settings = Settings {
         output_dir: out.to_string_lossy().into(),
         max_parallel: 1,
-        downloads_enabled: false,
+        downloads_enabled: std::env::var_os("IRONFORMAT_ALLOW_DOWNLOADS").is_some(),
         ..Default::default()
     };
     let _guard = rt.enter();
@@ -53,7 +61,7 @@ fn main() {
             serde_json::from_str(spec).unwrap_or_else(|e| panic!("spec inválida {spec}: {e}"));
         match q.create(CreateJobsRequest {
             operation: op,
-            inputs: vec![input.to_string_lossy().into()],
+            inputs: inputs.clone(),
             output: None,
             secret: None,
             label: None,

@@ -3,11 +3,11 @@
 ## Jeito mais simples (recomendado)
 
 1. Baixe o arquivo do seu Ubuntu, por exemplo
-   `ubuntu-26.04/amd64/ironformat_0.1.4_amd64.deb`.
+   `ubuntu-26.04/amd64/ironformat_0.1.5_amd64.deb`.
 2. Abra o **Terminal** na pasta do download e execute:
 
    ```bash
-   sudo apt install ./ironformat_0.1.4_amd64.deb
+   sudo apt install ./ironformat_0.1.5_amd64.deb
    ```
 
    O APT instala o IronFormat **e todos os motores** (FFmpeg, ImageMagick,

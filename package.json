@@ -1,7 +1,7 @@
 {
   "name": "ironformat",
   "private": true,
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
   "description": "IronFormat — Converta sem limites. Conversor multimídia local para Ubuntu (GestDev).",
   "scripts": {

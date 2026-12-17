@@ -1,6 +1,6 @@
 [package]
 name = "ironformat"
-version = "0.1.4"
+version = "0.1.5"
 description = "IronFormat — Converta sem limites. Conversor multimídia local para Ubuntu."
 authors = ["GestDev"]
 edition = "2021"

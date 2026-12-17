@@ -4,8 +4,15 @@
 - Nunca `sh -c`/`bash -c`; sempre `Command` com argumentos separados.
 - Somente executáveis de uma lista aprovada, resolvidos em diretórios do
   sistema (`/usr/bin`, `/bin`, `/usr/local/bin`, `/usr/sbin`, `/sbin` e `/opt/libreoffice*/program`
-  para o LibreOffice oficial). O diretório de trabalho e o `PATH` do usuário
-  não são usados para resolver executáveis.
+  para o LibreOffice oficial); depois, só entradas **absolutas** do `PATH`.
+  O diretório de trabalho e entradas relativas do `PATH` nunca são usados.
+- Exceção: o `yt-dlp` é procurado primeiro em `~/.local/bin/yt-dlp`, que é
+  instalado pelo próprio usuário (pipx). Ele roda com os mesmos privilégios do app
+  e é necessário porque o pacote do apt fica desatualizado e os sites recusam
+  versões antigas. O yt-dlp recebe `--js-runtimes` com um interpretador
+  JavaScript do usuário (Node/Deno/Bun/QuickJS), usado só para os desafios dos
+  sites. Continuam valendo `--ignore-config`, `--no-exec`, `--no-cookies` e
+  `--no-batch-file`.
 - Caminhos iniciados por `-` são passados como `./-arquivo` ou após `--`,
   para não serem lidos como opções (há teste para isso).
 - Escape específico da linguagem de filtros do FFmpeg (`security/escape.rs`)

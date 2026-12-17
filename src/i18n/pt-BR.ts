@@ -571,6 +571,8 @@ export const ptBR = {
   "rec.level": "Nível do microfone",
   "rec.systemAudio": "Gravar o som do computador",
   "rec.noPulse": "Nenhuma saída de som encontrada (requer PipeWire/PulseAudio e pactl).",
+  "dl.oldTitle": "yt-dlp desatualizado ({version})",
+  "dl.old": "Sites como o YouTube mudam com frequência e costumam recusar versões antigas (erro 403). Instale a versão atual no seu usuário e reabra o IronFormat. Ela tem prioridade sobre a do sistema. Também é preciso um interpretador JavaScript (Node.js ou Deno).",
   "rec.systemSource": "Saída de som a gravar",
   "rec.allOutputs": "Todas as saídas (recomendado)",
   "rec.allOutputsHint": "Grava o que tocar em qualquer saída: alto-falante, fone, HDMI. O navegador pode estar tocando numa saída diferente da padrão.",

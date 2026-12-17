@@ -557,6 +557,8 @@ export const en: Dict = {
   "rec.level": "Microphone level",
   "rec.systemAudio": "Record computer sound",
   "rec.noPulse": "No sound output found (requires PipeWire/PulseAudio and pactl).",
+  "dl.oldTitle": "Outdated yt-dlp ({version})",
+  "dl.old": "Sites like YouTube change often and tend to reject old versions (error 403). Install the current version for your user and reopen IronFormat; it takes priority over the system one. A JavaScript runtime (Node.js or Deno) is also needed.",
   "rec.systemSource": "Sound output to record",
   "rec.allOutputs": "All outputs (recommended)",
   "rec.allOutputsHint": "Records whatever plays on any output: speakers, headset, HDMI. The browser may play on an output other than the default.",

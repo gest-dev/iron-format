@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.5 — 2026-12-17
+- **Correção:** downloads do YouTube falhavam com "HTTP Error 403". O yt-dlp do
+  Ubuntu (2026.03.17) era cortado pelo YouTube depois de uns 30 MB, e nenhum
+  interpretador JavaScript era passado a ele. Agora o IronFormat:
+  - usa primeiro um yt-dlp instalado no seu usuário (`~/.local/bin/yt-dlp`, via
+    `pipx install "yt-dlp[default]"`), mais atual que o do sistema;
+  - encontra Node.js/Deno/Bun/QuickJS (inclusive instalados por nvm, volta, deno
+    ou bun) e passa com `--js-runtimes`;
+  - explica o erro 403 em português, com o comando para atualizar;
+  - avisa na tela de Downloads quando o yt-dlp tem mais de 60 dias.
+- Pacote: `nodejs` em Recommends.
+
 ## 0.1.4 — 2026-12-17
 - **Correção:** o som do computador (ex.: vídeo do YouTube) não entrava na
   gravação quando o navegador tocava numa saída diferente da padrão. Era o caso

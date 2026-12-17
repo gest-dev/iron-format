@@ -58,6 +58,20 @@ pub fn resolve(name: &str) -> Option<PathBuf> {
     if !ALLOWED.contains(&name) {
         return None;
     }
+    // yt-dlp precisa acompanhar as mudanças dos sites; a versão do apt costuma ficar
+    // meses atrás. Uma instalação do próprio usuário (pipx/pip --user em ~/.local/bin)
+    // tem prioridade. Ela roda com os mesmos privilégios do app (sem elevação).
+    if name == "yt-dlp" {
+        if let Some(home) = std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .filter(|h| h.is_absolute())
+        {
+            let p = home.join(".local/bin/yt-dlp");
+            if is_executable(&p) {
+                return Some(p);
+            }
+        }
+    }
     for d in TRUSTED_DIRS {
         let p = Path::new(d).join(name);
         if is_executable(&p) {

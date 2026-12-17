@@ -85,7 +85,8 @@
           "xdg-desktop-portal-gnome | xdg-desktop-portal-backend",
           "gstreamer1.0-plugins-ugly",
           "libheif-plugin-libde265",
-          "libheif-examples"
+          "libheif-examples",
+          "nodejs"
         ],
         "desktopTemplate": "../packaging/desktop/ironformat.desktop.hbs",
         "changelog": "../packaging/deb/changelog",

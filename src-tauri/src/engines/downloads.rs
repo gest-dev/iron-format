@@ -1,6 +1,7 @@
 //! Download de conteúdo autorizado com yt-dlp instalado localmente.
 //! Sem cookies do navegador, sem credenciais, sem contorno de DRM/paywall;
 //! configuração do usuário ignorada (--ignore-config) para impedir --exec.
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use serde::Serialize;
@@ -62,10 +63,126 @@ fn base() -> Step {
     ])
 }
 
+/// Data da versão do yt-dlp (AAAA.MM.DD) → número AAAAMMDD.
+fn version_num(v: &str) -> Option<u32> {
+    let mut it = v.trim().split(['.', '-']).map(|x| x.parse::<u32>().ok());
+    let (y, m, d) = (it.next()??, it.next()??, it.next()??);
+    Some(y * 10000 + m * 100 + d)
+}
+
+/// `--js-runtimes` existe a partir do yt-dlp 2025.11.12.
+const JS_RUNTIMES_SINCE: u32 = 20251112;
+
+async fn ytdlp_version() -> Option<u32> {
+    let ctl = JobControl::new();
+    let s = Step::new("yt-dlp", "yt-dlp")
+        .arg("--version")
+        .capture()
+        .timeout(Duration::from_secs(30));
+    run_step(&s, &ctl, |_| {}, |_| {})
+        .await
+        .ok()
+        .and_then(|o| version_num(&o.stdout))
+}
+
+fn executable(p: &Path) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::metadata(p)
+        .map(|m| m.is_file() && m.permissions().mode() & 0o111 != 0)
+        .unwrap_or(false)
+}
+
+/// Interpretador JavaScript para o yt-dlp resolver os desafios do YouTube
+/// (sem ele o YouTube corta o download com HTTP 403). Procura deno, node, bun e
+/// quickjs no sistema, no PATH e nas instalações comuns do usuário (nvm, volta,
+/// deno, bun) — um app aberto pelo menu não herda o PATH do terminal.
+pub fn js_runtime() -> Option<(&'static str, PathBuf)> {
+    let home = std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .filter(|h| h.is_absolute());
+    let mut dirs: Vec<PathBuf> = ["/usr/bin", "/usr/local/bin", "/bin", "/snap/bin"]
+        .iter()
+        .map(PathBuf::from)
+        .collect();
+    if let Some(path) = std::env::var_os("PATH") {
+        dirs.extend(std::env::split_paths(&path).filter(|d| d.is_absolute()));
+    }
+    if let Some(h) = &home {
+        for d in [".deno/bin", ".bun/bin", ".volta/bin", ".local/bin"] {
+            dirs.push(h.join(d));
+        }
+        // nvm: a versão mais nova instalada.
+        if let Ok(rd) = std::fs::read_dir(h.join(".nvm/versions/node")) {
+            let mut vs: Vec<(Vec<u32>, PathBuf)> = rd
+                .flatten()
+                .filter_map(|e| {
+                    let n = e.file_name().to_string_lossy().to_string();
+                    let v: Vec<u32> = n
+                        .trim_start_matches('v')
+                        .split('.')
+                        .filter_map(|x| x.parse().ok())
+                        .collect();
+                    (v.len() == 3).then(|| (v, e.path().join("bin")))
+                })
+                .collect();
+            vs.sort();
+            dirs.extend(vs.into_iter().rev().map(|(_, p)| p));
+        }
+    }
+    for (rt, bin) in [
+        ("deno", "deno"),
+        ("node", "node"),
+        ("bun", "bun"),
+        ("quickjs", "qjs"),
+    ] {
+        if let Some(p) = dirs.iter().map(|d| d.join(bin)).find(|p| executable(p)) {
+            return Some((rt, p));
+        }
+    }
+    None
+}
+
+/// Argumentos que dependem da versão do yt-dlp e do ambiente.
+async fn env_args() -> Vec<std::ffi::OsString> {
+    let mut a = vec![];
+    if ytdlp_version()
+        .await
+        .is_some_and(|v| v >= JS_RUNTIMES_SINCE)
+    {
+        if let Some((rt, p)) = js_runtime() {
+            let mut s = std::ffi::OsString::from(format!("{rt}:"));
+            s.push(p.as_os_str());
+            a.push("--js-runtimes".into());
+            a.push(s);
+        }
+    }
+    a
+}
+
+/// Mensagem útil quando o site recusa o download.
+fn explain(e: AppError) -> AppError {
+    let text = format!("{} {}", e.message, e.hint.clone().unwrap_or_default());
+    if text.contains("403")
+        || text.contains("n challenge")
+        || text.contains("Requested format is not available")
+    {
+        let js = if js_runtime().is_none() {
+            " e instale um interpretador JavaScript (sudo apt install nodejs)"
+        } else {
+            ""
+        };
+        return AppError::engine("O site recusou o download (HTTP 403).").with_hint(format!(
+            "Isso costuma acontecer com o yt-dlp desatualizado do sistema. Instale a versão atual no seu usuário: pipx install \"yt-dlp[default]\"{js}. Depois reabra o IronFormat."
+        ));
+    }
+    e
+}
+
 pub async fn info(url: &str) -> AppResult<RemoteInfo> {
     let url = validate_url(url)?;
     let ctl = JobControl::new();
     let s = base()
+        .args(env_args().await)
         .args(["--flat-playlist", "-J", "--"])
         .arg(&url)
         .capture()
@@ -130,6 +247,7 @@ pub async fn download(ctx: &ExecContext, d: &Download) -> AppResult<()> {
         "--no-overwrites",
         "--no-part",
     ]);
+    s = s.args(env_args().await);
     s = s
         .arg("--paths")
         .arg(&out.temp)
@@ -188,7 +306,7 @@ pub async fn download(ctx: &ExecContext, d: &Download) -> AppResult<()> {
         .timeout(Duration::from_secs(12 * 3600));
     s.label = "Baixando".into();
     ctx.set_total_weight(1.0);
-    ctx.run(s).await?;
+    ctx.run(s).await.map_err(explain)?;
     if std::fs::read_dir(&out.temp)?.next().is_none() {
         return Err(AppError::engine("Nada foi baixado."));
     }
@@ -198,6 +316,23 @@ pub async fn download(ctx: &ExecContext, d: &Download) -> AppResult<()> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn ytdlp_version_and_403_hint() {
+        assert_eq!(super::version_num("2026.03.17\n"), Some(20260317));
+        assert_eq!(super::version_num("2025.11.12.232229"), Some(20251112));
+        assert_eq!(super::version_num("nightly"), None);
+        assert!(super::version_num("2026.03.17").unwrap() >= super::JS_RUNTIMES_SINCE);
+        let e = super::explain(
+            crate::domain::error::AppError::engine("Baixando falhou (código 1)")
+                .with_hint("ERROR: unable to download video data: HTTP Error 403: Forbidden"),
+        );
+        assert!(e.message.contains("403") && e.hint.unwrap().contains("pipx install"));
+        let other = super::explain(
+            crate::domain::error::AppError::engine("x").with_hint("Unsupported URL"),
+        );
+        assert_eq!(other.message, "x");
+    }
+
     use super::validate_url;
     #[test]
     fn urls() {

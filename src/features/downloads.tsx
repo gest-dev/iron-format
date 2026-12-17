@@ -14,6 +14,14 @@ export function formatSelector(choice: string): string {
   return choice;
 }
 
+/** Dias desde a versão do yt-dlp (AAAA.MM.DD); null se não der para saber. */
+export function ytdlpAgeDays(version: string | null | undefined, now = new Date()): number | null {
+  const m = /(\d{4})\.(\d{2})\.(\d{2})/.exec(version ?? "");
+  if (!m) return null;
+  const d = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Math.floor((now.getTime() - d) / 86_400_000);
+}
+
 /** Validação local de URL (o backend valida de novo). */
 export function checkUrl(u: string): boolean {
   try {
@@ -26,7 +34,9 @@ export function checkUrl(u: string): boolean {
 
 export function DownloadsPage() {
   const { t, locale } = useI18n();
-  const { settings, saveSettings, fail, toast, go } = useApp();
+  const { settings, saveSettings, fail, toast, go, caps } = useApp();
+  const ytdlp = caps?.tools.find((x) => x.id === "ytdlp");
+  const age = ytdlpAgeDays(ytdlp?.version);
   const [url, setUrl] = useState("");
   const [info, setInfo] = useState<RemoteInfo | null>(null);
   const [busy, setBusy] = useState(false);
@@ -77,6 +87,13 @@ export function DownloadsPage() {
       <Notice tone="warning" title={t("dl.legalTitle")}>
         {t("dl.legal")}
       </Notice>
+
+      {age !== null && age > 60 && (
+        <Notice tone="warning" title={t("dl.oldTitle", { version: ytdlp?.version ?? "" })}>
+          {t("dl.old")}
+          <code className="mt-1 block select-all rounded bg-surface-2 px-2 py-1 text-xs">pipx install "yt-dlp[default]"</code>
+        </Notice>
+      )}
 
       {!settings.downloads_enabled ? (
         <Card>

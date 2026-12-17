@@ -1,4 +1,4 @@
-# Situação do IronFormat 0.1.4
+# Situação do IronFormat 0.1.5
 
 Atualizado em 2026-12-17. Ambiente de validação: **Ubuntu 26.04.1 LTS amd64,
 sessão Wayland, GPU NVIDIA**, Rust 1.100.1, Node 24.21.0, FFmpeg 8.0.1,
@@ -14,11 +14,11 @@ Matriz por recurso: [FEATURES.md](FEATURES.md).
 |---|---|
 | `npm run typecheck` (TS strict) | ok |
 | `npm run lint` | ok |
-| `npm test` (Vitest) | 19/19 ok — formatação/tempo/caminhos/faixas, paridade pt-BR/en, renderização do App, PDF em "Converter documento" |
+| `npm test` (Vitest) | 21/21 ok — formatação/tempo/caminhos/faixas, paridade pt-BR/en, renderização do App, PDF em "Converter documento" |
 | `npm run build` | ok |
 | `cargo build` | ok |
 | `cargo clippy --all-targets` | ok, sem avisos |
-| `cargo test` | 53/53 unitários ok (inclui o pipeline de gravação executado com GStreamer real); `queue_hold` 1/1 ok (fila aguardando o usuário). Pipeline 12/12 ok em 2026-12-17 (motores reais, após reinstalar o ImageMagick pelo .deb) |
+| `cargo test` | 54/54 unitários ok (inclui o pipeline de gravação executado com GStreamer real); `queue_hold` 1/1 ok (fila aguardando o usuário). Pipeline 12/12 ok em 2026-12-17 (motores reais, após reinstalar o ImageMagick pelo .deb) |
 | `cargo fmt --check` | ok (permissões corrigidas, código reformatado) |
 | `ironformat --diagnose` / `--json` | ok — todos os motores detectados; NVENC h264/hevc confirmado por encode real |
 | `scripts/smoke-test.sh` | 13/13 ok |
@@ -44,10 +44,25 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 | GPU | NVENC implementado+testado; VAAPI/QSV implementados, **indisponíveis no ambiente** (sem hardware Intel/AMD com driver ativo) |
 | Discos (CD/DVD/Blu-ray) | implementado; **indisponível no ambiente** (sem unidade óptica). Não validado com mídia real |
 | Gravação de tela/áudio | implementado. Validado o pipeline real do Wayland com os dispositivos desta máquina (microfone do headset + monitor do alto-falante → uma faixa Opus estéreo + H.264); o diálogo do portal ScreenCast com consentimento real **não** foi validado nesta automação |
-| Downloads autorizados | implementado (yt-dlp, opcional e desativado por padrão); validação de URL testada; download real **não executado** |
+| Downloads autorizados | implementado (yt-dlp, opcional e desativado por padrão); validação de URL testada; download real do YouTube validado em 2026-12-17 pela fila (`cargo run --example convert`), com yt-dlp 2026.12.12 + Node 24: vídeo de 5 min 29 s, AV1 + Opus |
 | Interface (pt-BR/en, tema, atalhos) | implementado; i18n testado; navegação manual com leitor de tela **pendente** |
 | Fila/persistência/recuperação | implementado+testado (inclui "aguardar o usuário" + Converter/Converter todas) |
 | CLI `--diagnose` | implementado+testado |
+
+## Correção em 0.1.5
+
+- Downloads do YouTube davam HTTP 403. Reproduzido: com o yt-dlp do apt
+  (2026.03.17), com ou sem Node, o cliente "android vr" é cortado depois de uns
+  30 MB, e os outros clientes exigem o script EJS, que o pacote do Ubuntu não traz.
+  Com o yt-dlp 2026.12.12 (`yt-dlp[default]`, inclui `yt-dlp-ejs`) **e** Node, o
+  download completa. Sem Node, mesmo a versão nova dá 403.
+- O app agora procura primeiro `~/.local/bin/yt-dlp` (só o yt-dlp; os demais
+  motores continuam restritos aos diretórios do sistema) e passa
+  `--js-runtimes` com o interpretador encontrado.
+- Neste computador, o yt-dlp atual foi instalado no usuário com
+  `python3 -m venv ~/.local/share/yt-dlp-venv` + `pip install "yt-dlp[default]"`
+  e um link em `~/.local/bin/yt-dlp`. Para atualizar:
+  `~/.local/share/yt-dlp-venv/bin/pip install -U "yt-dlp[default]"`.
 
 ## Correção em 0.1.4
 
@@ -90,8 +105,8 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 
 ## Pacote e instalador
 
-**Artefato gerado e verificado:** `dist/ubuntu-26.04/amd64/ironformat_0.1.4_amd64.deb`
-(4,9M, SHA-256 `68a5bbb5139c5a7a639c75fa180f3e2f1d9ff926cdcd7faa342861872b52735c`), com `install-ironformat.sh`,
+**Artefato gerado e verificado:** `dist/ubuntu-26.04/amd64/ironformat_0.1.5_amd64.deb`
+(4,9M, SHA-256 `995889734046bccc6a110ce452b807004dabbc7842c5da7e6b99b5b4a109a708`), com `install-ironformat.sh`,
 `uninstall-ironformat.sh`, `INSTALL.md`, `THIRD_PARTY_NOTICES.txt`,
 `release-manifest.json` e `SHA256SUMS` em `dist/`. Gerado por
 `scripts/build-release.sh --skip-tests` (testes executados à parte, ver acima) (bundler do Tauri →
@@ -104,8 +119,8 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 | `.desktop` `br.com.gestdev.ironformat.desktop`, `Exec=ironformat %F`, MimeType | ok (`desktop-file-validate`) |
 | Ícones hicolor 32–512 px + SVG, manual `ironformat(1)`, changelog, copyright | ok |
 | Sem setuid, systemd, scripts de mantenedor, /usr/local, segredos, node_modules | ok |
-| lintian | 0 avisos; **6 erros, todos do e-mail de mantenedor pendente** (`bogus-mail-host`, no control e nas 5 entradas do changelog) |
-| `apt-get -s install ./ironformat_0.1.4_amd64.deb` (simulação, este sistema) | ok — resolve 67 pacotes (principalmente LibreOffice), sem erros |
+| lintian | 0 avisos; **7 erros, todos do e-mail de mantenedor pendente** (`bogus-mail-host`, no control e nas 6 entradas do changelog) |
+| `apt-get -s install ./ironformat_0.1.5_amd64.deb` (simulação, este sistema) | ok — resolve 67 pacotes (principalmente LibreOffice), sem erros |
 | `install-ironformat.sh --help` / `--dry-run` | ok (0) |
 | Hash incorreto / pacote inválido | recusado (4) |
 | Arquitetura errada (pacote arm64 em amd64) | recusado (3) |
@@ -143,7 +158,7 @@ ironformat --diagnose                       # deve terminar com código 0
 sh smoke-test.sh                             # copie scripts/smoke-test.sh
 # Abrir pelo menu → converter um vídeo, uma imagem, um PDF; criar e extrair um ZIP.
 # Gravar a tela (aceitar o diálogo do portal) e conferir o arquivo.
-# Instalar um .deb 0.1.4 por cima → fila/histórico/presets preservados.
+# Instalar um .deb 0.1.5 por cima → fila/histórico/presets preservados.
 sudo apt remove ironformat && ls ~/.local/share/ironformat   # dados mantidos
 # Casos negativos: ./install-ironformat.sh --file pacote-corrompido.deb (código 4),
 # SHA256SUMS alterado (código 4), arquitetura errada (código 3).
