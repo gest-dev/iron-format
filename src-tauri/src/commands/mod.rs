@@ -13,7 +13,7 @@ use crate::domain::job::Job;
 use crate::domain::ops::{OperationSpec, VideoConvert};
 use crate::domain::settings::Settings;
 use crate::engines::{
-    archives, capabilities, discs, documents, downloads, ffmpeg, formats, recorder,
+    archives, capabilities, discs, documents, downloads, ffmpeg, formats, recorder, transcribe,
 };
 use crate::jobs::{CreateJobsRequest, Queue, QueueSummary};
 use crate::persistence::db::{HistoryQuery, Preset};
@@ -781,6 +781,11 @@ pub async fn download_info(state: State<'_, AppState>, url: String) -> R<downloa
 }
 
 // ------------------------------------------------------------ gravação
+
+#[tauri::command]
+pub fn transcribe_models() -> Vec<transcribe::ModelStatus> {
+    transcribe::list_models()
+}
 
 #[tauri::command]
 pub async fn audio_sources() -> R<Vec<recorder::AudioSource>> {

@@ -41,6 +41,7 @@ import {
   VIDEO_EXTS,
   videoCodecOptions,
 } from "./shared";
+import { transcribe } from "./transcribe";
 
 // ---------- Converter ----------
 interface ConvertOpts {
@@ -774,7 +775,7 @@ const imagesToVideo = defineAction<{ seconds_per_image: number; width: number; h
   build: (o) => ({ kind: "images_to_video", seconds_per_image: o.seconds_per_image, width: o.width, height: o.height, audio_path: o.audio_path || null, fps: o.fps, container: "mp4" }),
 });
 
-export const VIDEO_ACTIONS: AnyAction[] = [convert, trim, split, merge, edit, extractAudio, removeAudio, replaceAudio, subtitles, extractSubs, gif, frames, remux, hls, imagesToVideo];
+export const VIDEO_ACTIONS: AnyAction[] = [convert, trim, split, merge, edit, extractAudio, removeAudio, replaceAudio, subtitles, extractSubs, transcribe, gif, frames, remux, hls, imagesToVideo];
 
 export function VideoPage() {
   const { t } = useI18n();

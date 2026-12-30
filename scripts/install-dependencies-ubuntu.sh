@@ -22,6 +22,9 @@ TOOLS="lintian desktop-file-utils dpkg-dev"
 # 7-Zip: Ubuntu 22.04 usa p7zip-full; 24.04+ tem o pacote 7zip.
 if apt-cache show 7zip >/dev/null 2>&1; then ENGINES="$ENGINES 7zip"; else ENGINES="$ENGINES p7zip-full"; fi
 
+# Transcrição: whisper.cpp só existe nas versões mais novas do Ubuntu.
+if apt-cache show whisper.cpp >/dev/null 2>&1; then ENGINES="$ENGINES whisper.cpp"; fi
+
 MISSING=""
 for p in $BUILD $ENGINES $TOOLS; do
   dpkg-query -W -f='${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || MISSING="$MISSING $p"

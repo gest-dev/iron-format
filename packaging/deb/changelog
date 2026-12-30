@@ -1,3 +1,11 @@
+ironformat (0.1.6) unstable; urgency=medium
+
+  * Transcrição de fala em texto (TXT, SRT, VTT) com o whisper.cpp local;
+    o modelo de voz é baixado e conferido no primeiro uso.
+  * Recommends: whisper.cpp. Depends: curl.
+
+ -- GestDev <maintainer-pendente@invalid>  Wed, 30 Dec 2026 11:00:00 -0300
+
 ironformat (0.1.5) unstable; urgency=medium
 
   * Downloads: prioriza yt-dlp do usuário (~/.local/bin), passa um

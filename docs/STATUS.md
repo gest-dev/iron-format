@@ -1,6 +1,6 @@
-# Situação do IronFormat 0.1.5
+# Situação do IronFormat 0.1.6
 
-Atualizado em 2026-12-17. Ambiente de validação: **Ubuntu 26.04.1 LTS amd64,
+Atualizado em 2026-12-30. Ambiente de validação: **Ubuntu 26.04.1 LTS amd64,
 sessão Wayland, GPU NVIDIA**, Rust 1.100.1, Node 24.21.0, FFmpeg 8.0.1,
 ImageMagick 7.1.2, LibreOffice 26.8 (TDF, /opt).
 
@@ -14,11 +14,11 @@ Matriz por recurso: [FEATURES.md](FEATURES.md).
 |---|---|
 | `npm run typecheck` (TS strict) | ok |
 | `npm run lint` | ok |
-| `npm test` (Vitest) | 21/21 ok — formatação/tempo/caminhos/faixas, paridade pt-BR/en, renderização do App, PDF em "Converter documento" |
+| `npm test` (Vitest) | 25/25 ok — formatação/tempo/caminhos/faixas, paridade pt-BR/en, renderização do App, PDF em "Converter documento" |
 | `npm run build` | ok |
 | `cargo build` | ok |
 | `cargo clippy --all-targets` | ok, sem avisos |
-| `cargo test` | 54/54 unitários ok (inclui o pipeline de gravação executado com GStreamer real); `queue_hold` 1/1 ok (fila aguardando o usuário). Pipeline 12/12 ok em 2026-12-17 (motores reais, após reinstalar o ImageMagick pelo .deb) |
+| `cargo test` | 56/56 unitários ok (inclui o pipeline de gravação executado com GStreamer real); `queue_hold` 1/1 ok (fila aguardando o usuário). Pipeline 12/12 ok em 2026-12-17 (motores reais, após reinstalar o ImageMagick pelo .deb) |
 | `cargo fmt --check` | ok (permissões corrigidas, código reformatado) |
 | `ironformat --diagnose` / `--json` | ok — todos os motores detectados; NVENC h264/hevc confirmado por encode real |
 | `scripts/smoke-test.sh` | 13/13 ok |
@@ -44,6 +44,7 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 | GPU | NVENC implementado+testado; VAAPI/QSV implementados, **indisponíveis no ambiente** (sem hardware Intel/AMD com driver ativo) |
 | Discos (CD/DVD/Blu-ray) | implementado; **indisponível no ambiente** (sem unidade óptica). Não validado com mídia real |
 | Gravação de tela/áudio | implementado. Validado o pipeline real do Wayland com os dispositivos desta máquina (microfone do headset + monitor do alto-falante → uma faixa Opus estéreo + H.264); o diálogo do portal ScreenCast com consentimento real **não** foi validado nesta automação |
+| Transcrição (fala em texto) | implementado (whisper.cpp 1.8.3). Validado em 2026-12-30 pela fila com vídeo de 53 s em inglês e modelo `small`: download com SHA-256, TXT/SRT/VTT; vídeo sem áudio e modelo inválido recusados. **Não** validado: fala em português, retomada do download, modelos maiores, uso da GPU |
 | Downloads autorizados | implementado (yt-dlp, opcional e desativado por padrão); validação de URL testada; download real do YouTube validado em 2026-12-17 pela fila (`cargo run --example convert`), com yt-dlp 2026.12.12 + Node 24: vídeo de 5 min 29 s, AV1 + Opus |
 | Interface (pt-BR/en, tema, atalhos) | implementado; i18n testado; navegação manual com leitor de tela **pendente** |
 | Fila/persistência/recuperação | implementado+testado (inclui "aguardar o usuário" + Converter/Converter todas) |
@@ -105,8 +106,8 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 
 ## Pacote e instalador
 
-**Artefato gerado e verificado:** `dist/ubuntu-26.04/amd64/ironformat_0.1.5_amd64.deb`
-(4,9M, SHA-256 `995889734046bccc6a110ce452b807004dabbc7842c5da7e6b99b5b4a109a708`), com `install-ironformat.sh`,
+**Artefato gerado e verificado:** `dist/ubuntu-26.04/amd64/ironformat_0.1.6_amd64.deb`
+(4,9M, SHA-256 `3a4d5e0a1ce70c454ac6ce521d5d4d8c0467170056ec6481bd5bfc8f7a7923b1`), com `install-ironformat.sh`,
 `uninstall-ironformat.sh`, `INSTALL.md`, `THIRD_PARTY_NOTICES.txt`,
 `release-manifest.json` e `SHA256SUMS` em `dist/`. Gerado por
 `scripts/build-release.sh --skip-tests` (testes executados à parte, ver acima) (bundler do Tauri →
@@ -120,7 +121,7 @@ com cancelamento e retry; encoder ausente informado sem sucesso falso.
 | Ícones hicolor 32–512 px + SVG, manual `ironformat(1)`, changelog, copyright | ok |
 | Sem setuid, systemd, scripts de mantenedor, /usr/local, segredos, node_modules | ok |
 | lintian | 0 avisos; **7 erros, todos do e-mail de mantenedor pendente** (`bogus-mail-host`, no control e nas 6 entradas do changelog) |
-| `apt-get -s install ./ironformat_0.1.5_amd64.deb` (simulação, este sistema) | ok — resolve 67 pacotes (principalmente LibreOffice), sem erros |
+| `apt-get -s install ./ironformat_0.1.6_amd64.deb` (simulação, este sistema) | ok — resolve 67 pacotes (principalmente LibreOffice), sem erros |
 | `install-ironformat.sh --help` / `--dry-run` | ok (0) |
 | Hash incorreto / pacote inválido | recusado (4) |
 | Arquitetura errada (pacote arm64 em amd64) | recusado (3) |

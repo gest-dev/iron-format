@@ -27,6 +27,9 @@ executa como processos separados.
   GStreamer ............. gstreamer1.0-* ........... LGPL-2+
   xdg-desktop-portal .... xdg-desktop-portal ....... LGPL-2.1+
   yt-dlp ................ yt-dlp ................... Unlicense (domínio público)
+  whisper.cpp ........... whisper.cpp .............. MIT (modelos Whisper da OpenAI: MIT,
+                                                     baixados no primeiro uso)
+  curl .................. curl ..................... curl (estilo MIT)
   ExifTool .............. libimage-exiftool-perl ... Artistic ou GPL-1+
   WebKitGTK ............. libwebkit2gtk-4.1-0 ...... BSD-2-Clause / LGPL-2+
 

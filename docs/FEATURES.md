@@ -39,6 +39,12 @@ Situação detalhada e motivos: [STATUS.md](STATUS.md).
 | HEIC/AVIF | I | dependem dos plugins libheif instalados |
 | Política restritiva do ImageMagick | T | `engines/images.rs` |
 
+## Transcrição (fala em texto)
+| Recurso | Estado |
+|---|---|
+| Vídeo/áudio → TXT, SRT, VTT (whisper.cpp local) | I — opções e montagem do texto com teste unitário; transcrição real validada à mão pela fila |
+| Download do modelo com progresso, retomada e SHA-256 | I — download real do `small` validado; retomada não testada |
+
 ## Documentos / PDF
 | Recurso | Estado | Teste |
 |---|---|---|

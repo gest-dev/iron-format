@@ -12,6 +12,7 @@ pub mod images;
 pub mod pdfgen;
 pub mod process;
 pub mod recorder;
+pub mod transcribe;
 
 use std::path::{Path, PathBuf};
 
@@ -48,6 +49,11 @@ pub fn required_tools(op: &Op) -> Vec<(&'static str, &'static str)> {
         | AudioTags(_)
         | DvdConvert(_)
         | ScreenRecord(_) => ff,
+        Transcribe(_) => vec![
+            ("ffmpeg", "ffmpeg"),
+            ("ffprobe", "ffmpeg"),
+            ("whisper", "whisper.cpp"),
+        ],
         ImageConvert(_) | ImageIcon(_) | ImageMontage(_) | ImagesToPdf(_) => {
             vec![("magick", "imagemagick")]
         }
@@ -170,6 +176,9 @@ pub fn validate(op: &Op, inputs: &[String], caps: &Capabilities) -> AppResult<Ve
             {
                 return Err(bad("uma imagem"))
             }
+            Transcribe(_) if !matches!(formats::category_of(&p), "video" | "audio") => {
+                return Err(bad("um vídeo ou áudio"))
+            }
             DvdConvert(_) if !p.is_dir() => {
                 return Err(AppError::invalid(
                     "Selecione a pasta do DVD (VIDEO_TS ou a pasta que a contém).",
@@ -188,6 +197,9 @@ pub fn validate(op: &Op, inputs: &[String], caps: &Capabilities) -> AppResult<Ve
                 "Selecione pelo menos dois arquivos para unir.",
             ));
         }
+    }
+    if let Transcribe(t) = op {
+        transcribe::validate(t)?;
     }
     if let Download(d) = op {
         downloads::validate_url(&d.url)?;
@@ -228,6 +240,7 @@ pub async fn execute(ctx: &ExecContext) -> AppResult<()> {
         AudioSplit(s) => ffmpeg::video::split(ctx, &first()?, s, true).await,
         AudioMerge(m) => ffmpeg::audio::merge(ctx, &inputs, m).await,
         AudioTags(t) => ffmpeg::audio::tags(ctx, &first()?, t).await,
+        Transcribe(t) => transcribe::transcribe(ctx, &first()?, t).await,
         ImageConvert(s) => images::convert(ctx, &first()?, s).await,
         ImageIcon(s) => images::icon(ctx, &inputs, s).await,
         ImageMontage(m) => images::montage(ctx, &inputs, m).await,

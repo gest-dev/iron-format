@@ -41,7 +41,10 @@ de PDF usa arquivo temporário 0600 (veja acima). Elas nunca
 aparecem em argumentos exibidos, logs, histórico, presets ou banco de dados.
 
 ## Rede e dispositivos
-Nenhuma telemetria. A rede só é usada no módulo de downloads, desativado por
+Nenhuma telemetria. A rede é usada em dois casos. O primeiro é a transcrição,
+que baixa o modelo de voz do Hugging Face (`ggerganov/whisper.cpp`) uma única
+vez, só por HTTPS, com SHA-256 fixado no código; o áudio e o texto nunca são
+enviados, e o texto não é gravado nos logs. O segundo é o módulo de downloads, desativado por
 padrão e acionado pelo usuário (apenas URLs http/https, sem cookies do
 navegador, sem opções arbitrárias do yt-dlp). Gravação de tela no Wayland
 passa pelo portal `ScreenCast` com consentimento do usuário. Nenhuma

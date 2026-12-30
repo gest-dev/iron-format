@@ -83,6 +83,7 @@ export type OperationSpec =
   | ({ kind: "audio_split"; exact?: boolean } & SplitMode)
   | ({ kind: "audio_merge" } & Opts)
   | ({ kind: "audio_tags" } & Opts)
+  | ({ kind: "transcribe" } & Opts)
   | ({ kind: "image_convert" } & Opts)
   | ({ kind: "image_icon" } & Opts)
   | ({ kind: "image_montage" } & Opts)
@@ -260,6 +261,12 @@ export interface RecorderCaps {
   gst_encoders: string[];
   pulse_audio: boolean;
   reason?: string | null;
+}
+
+export interface TranscribeModel {
+  id: string;
+  size: number;
+  installed: boolean;
 }
 
 export interface Capabilities {

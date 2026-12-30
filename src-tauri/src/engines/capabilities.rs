@@ -264,6 +264,16 @@ const TOOL_DEFS: &[ToolDef] = &[
         modules: &["downloads"],
         purpose: "Download de conteúdo autorizado",
     },
+    ToolDef {
+        id: "whisper",
+        name: "whisper.cpp",
+        candidates: &["whisper-cli"],
+        // Sem opção de versão: a detecção confirma só a presença.
+        version_args: &[],
+        level: "optional",
+        modules: &["video", "audio"],
+        purpose: "Transcrever fala em texto",
+    },
 ];
 
 async fn run_capture(program: &'static str, args: &[&str], secs: u64) -> Option<String> {
@@ -782,6 +792,9 @@ pub async fn detect_all() -> Capabilities {
             .iter()
             .find_map(|c| exec::resolve(c).map(|p| (*c, p)));
         let (path, version) = match found {
+            Some((_, p)) if d.version_args.is_empty() => {
+                (Some(p.to_string_lossy().to_string()), None)
+            }
             Some((prog, p)) => {
                 let prog: &'static str = exec::ALLOWED
                     .iter()

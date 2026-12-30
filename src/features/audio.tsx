@@ -7,6 +7,7 @@ import { AuxFile } from "../components/files";
 import { NumberInput, Select, Slider, TextInput, Toggle } from "../components/ui";
 import type { FileEntry } from "../types/api";
 import { Advanced, AUDIO_EXTS, audioFormatOptions, Grid, isAudioOrVideo, isLossless, VIDEO_EXTS } from "./shared";
+import { transcribe } from "./transcribe";
 import { splitBuild, splitForm, trimBuild, trimForm, type SplitOpts } from "./video";
 
 function Waveform({ file }: { file: FileEntry | undefined }) {
@@ -193,7 +194,7 @@ const tags = defineAction<{ title: string; artist: string; album: string; year: 
   },
 });
 
-export const AUDIO_ACTIONS: AnyAction[] = [convert, trim, split, merge, tags];
+export const AUDIO_ACTIONS: AnyAction[] = [convert, trim, split, merge, tags, transcribe];
 
 export function AudioPage() {
   const { t } = useI18n();

@@ -21,6 +21,8 @@ dependências APT dos repositórios oficiais do Ubuntu. Avisos completos:
 | GStreamer | gst-launch-1.0 | gstreamer1.0-tools, -plugins-base/good, -pipewire | 1.28.2 | LGPL-2+ | gravação Wayland |
 | xdg-desktop-portal | (D-Bus) | xdg-desktop-portal | 1.21.1 | LGPL-2.1+ | consentimento de captura |
 | yt-dlp | yt-dlp | yt-dlp | 2026.03.17 | Unlicense | downloads autorizados |
+| whisper.cpp | whisper-cli | whisper.cpp | 1.8.3 | MIT | transcrição (modelos Whisper, MIT, baixados no primeiro uso) |
+| curl | curl | curl | — | curl (estilo MIT) | download dos modelos de voz |
 | ExifTool | exiftool | libimage-exiftool-perl | 13.50 | Artistic/GPL | metadados |
 
 Bibliotecas incorporadas: 451 crates Rust (ver `cargo metadata` em

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.6 — 2026-12-30
+- **Novo: Transcrever para texto** (Vídeo e Áudio). Passa a fala para TXT (texto
+  corrido), SRT e VTT com o whisper.cpp, no próprio computador e sem custo.
+  - Quatro modelos à escolha, com o tamanho na tela: base (~150 MB), small
+    (~490 MB, padrão), large-v3-turbo q5 (~570 MB) e large-v3-turbo (~1,6 GB).
+  - O modelo é baixado sozinho na primeira transcrição (com progresso, retomada
+    e conferência SHA-256) e depois funciona sem internet.
+- Pacote: `whisper.cpp` em Recommends e `curl` em Depends.
+
 ## 0.1.5 — 2026-12-17
 - **Correção:** downloads do YouTube falhavam com "HTTP Error 403". O yt-dlp do
   Ubuntu (2026.03.17) era cortado pelo YouTube depois de uns 30 MB, e nenhum

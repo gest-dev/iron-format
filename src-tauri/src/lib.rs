@@ -162,6 +162,7 @@ pub fn run(launch_files: Vec<String>) {
             commands::cd_toc,
             commands::dvd_titles,
             commands::download_info,
+            commands::transcribe_models,
             commands::audio_sources,
             commands::audio_level,
             commands::recording_status,

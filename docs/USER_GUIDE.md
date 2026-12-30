@@ -39,8 +39,8 @@ Em **Configurações** você escolhe entre *mesma pasta do original* ou uma
 
 | Módulo | O que faz |
 |---|---|
-| **Vídeo** | converter (MP4, MKV, WebM, MOV, AVI, MPEG, TS, 3GP, FLV, WMV, OGV…), comprimir até um tamanho em MB, cortar, dividir, unir, extrair/remover/substituir áudio, legendas (embutir, queimar, extrair), girar/espelhar/recortar, marca d'água, desfocar região, ajustes de cor, velocidade, GIF, quadros, miniaturas, HLS, remux e tentativa de reparo |
-| **Áudio** | converter (MP3, AAC/M4A, WAV, FLAC, OGG, Opus, WMA, AIFF, AC3, ALAC, MP2…), cortar, dividir, unir, normalizar volume (LUFS), efeitos, etiquetas e capa |
+| **Vídeo** | converter (MP4, MKV, WebM, MOV, AVI, MPEG, TS, 3GP, FLV, WMV, OGV…), comprimir até um tamanho em MB, cortar, dividir, unir, extrair/remover/substituir áudio, legendas (embutir, queimar, extrair), girar/espelhar/recortar, marca d'água, desfocar região, ajustes de cor, velocidade, **transcrever a fala para texto ou legenda**, GIF, quadros, miniaturas, HLS, remux e tentativa de reparo |
+| **Áudio** | converter (MP3, AAC/M4A, WAV, FLAC, OGG, Opus, WMA, AIFF, AC3, ALAC, MP2…), cortar, dividir, unir, normalizar volume (LUFS), efeitos, etiquetas e capa, **transcrever para texto** |
 | **Imagens** | converter (JPG, PNG, WebP, GIF, BMP, TIFF, ICO, AVIF, HEIC…), redimensionar, comprimir, girar, recortar, marca d'água, metadados/GPS, favicon, montagem, PDF a partir de imagens |
 | **Documentos/PDF** | juntar, dividir, extrair/excluir/girar páginas, PDF→imagens/texto/HTML, extrair imagens, OCR (português e inglês), comprimir, proteger/remover senha, numeração, marca d'água, documentos de escritório ↔ PDF; em **Converter documento** um PDF vira DOCX/ODT/XLSX/ODS/CSV (aproximado), TXT, HTML, PNG ou JPG |
 | **Compactados** | ver conteúdo, extrair (com proteção contra arquivos maliciosos), criar ZIP/7z/TAR, testar integridade |
@@ -48,6 +48,23 @@ Em **Configurações** você escolhe entre *mesma pasta do original* ou uma
 | **Gravação** | gravar tela (Wayland via portal do sistema, com sua autorização; X11) e áudio |
 | **Downloads** | baixar mídia **que você tem permissão para baixar** (opcional, precisa ser ativado) |
 | **Informações de mídia** | detalhes técnicos de qualquer arquivo; exportar em JSON/TXT |
+
+### Transcrever para texto
+
+Em **Vídeo** ou **Áudio**, escolha **Transcrever para texto**, o idioma falado, o
+modelo e os arquivos desejados: TXT (texto corrido), SRT ou VTT (legendas). Na
+primeira vez o modelo de voz é baixado sozinho; depois funciona sem internet.
+
+| Modelo | Download | Quando usar |
+|---|---|---|
+| Rápido (base) | ~150 MB | rascunho rápido, erra mais |
+| **Equilibrado (small)** | ~490 MB | padrão |
+| Preciso compacto (large-v3-turbo q5) | ~570 MB | mais precisão, mais lento |
+| Mais preciso (large-v3-turbo) | ~1,6 GB | melhor qualidade, mais memória |
+
+Os modelos ficam em `~/.local/share/ironformat/models` e podem ser apagados.
+O SRT gerado pode ser usado em **Adicionar legenda**. Se o recurso aparecer
+como ausente, instale com `sudo apt install whisper.cpp`.
 
 ### Resultados aproximados
 
@@ -85,8 +102,9 @@ No terminal, `ironformat --diagnose` mostra o mesmo diagnóstico.
 
 ## Privacidade
 
-Nada é enviado para a internet. Não há telemetria. A rede só é usada quando
-**você** inicia um download. Senhas de PDF/arquivos compactados não são
+Seus arquivos não são enviados para a internet. Não há telemetria. A rede só é usada quando
+**você** inicia um download ou, uma única vez por modelo, para baixar o modelo
+de voz da transcrição. Senhas de PDF/arquivos compactados não são
 gravadas em histórico, presets, logs ou banco de dados.
 
 ## Uso responsável

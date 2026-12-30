@@ -25,6 +25,7 @@ import type {
   RemoteInfo,
   SavePresetRequest,
   Settings,
+  TranscribeModel,
 } from "../types/api";
 
 export function isTauri(): boolean {
@@ -105,6 +106,8 @@ export const api = {
   dvdTitles: (path: string) => call<[number, number][]>("dvd_titles", { path }),
 
   downloadInfo: (url: string) => call<RemoteInfo>("download_info", { url }),
+
+  transcribeModels: () => call<TranscribeModel[]>("transcribe_models"),
 
   audioSources: () => call<AudioSource[]>("audio_sources"),
   audioLevel: (source: string) => call<[number, number]>("audio_level", { source }),

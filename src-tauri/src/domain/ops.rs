@@ -30,6 +30,8 @@ pub enum OperationSpec {
     AudioSplit(SplitSpec),
     AudioMerge(Merge),
     AudioTags(AudioTags),
+    // ---- Fala em texto (vídeo ou áudio)
+    Transcribe(Transcribe),
     // ---- Imagens
     ImageConvert(ImageConvert),
     ImageIcon(ImageIcon),
@@ -92,6 +94,7 @@ impl OperationSpec {
             AudioSplit(_) => "audio_split",
             AudioMerge(_) => "audio_merge",
             AudioTags(_) => "audio_tags",
+            Transcribe(_) => "transcribe",
             ImageConvert(_) => "image_convert",
             ImageIcon(_) => "image_icon",
             ImageMontage(_) => "image_montage",
@@ -518,6 +521,26 @@ impl Default for ExtractSubtitles {
         Self {
             format: "srt".into(),
             stream: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct Transcribe {
+    /// base, small, large-v3-turbo-q5, large-v3-turbo
+    pub model: String,
+    /// Código do idioma falado ou "auto".
+    pub language: String,
+    /// txt, srt, vtt (um arquivo por formato)
+    pub formats: Vec<String>,
+}
+impl Default for Transcribe {
+    fn default() -> Self {
+        Self {
+            model: "small".into(),
+            language: "pt".into(),
+            formats: vec!["txt".into(), "srt".into()],
         }
     }
 }

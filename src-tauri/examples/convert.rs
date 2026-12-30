@@ -33,6 +33,8 @@ fn main() {
     std::fs::create_dir_all(&out).unwrap();
     let out = std::fs::canonicalize(out).unwrap();
 
+    // Modelos de transcrição já baixados pelo app são reaproveitados (e novos ficam lá).
+    let models = ironformat_lib::engines::transcribe::models_dir();
     let xdg = std::env::temp_dir().join(format!("ironformat-convert-{}", std::process::id()));
     for (k, d) in [
         ("XDG_CACHE_HOME", "cache"),
@@ -40,6 +42,12 @@ fn main() {
         ("XDG_CONFIG_HOME", "config"),
     ] {
         std::env::set_var(k, xdg.join(d));
+    }
+
+    if std::fs::create_dir_all(&models).is_ok() {
+        let data = ironformat_lib::platform::xdg::data_dir();
+        std::fs::create_dir_all(&data).unwrap();
+        let _ = std::os::unix::fs::symlink(&models, data.join("models"));
     }
 
     let rt = tokio::runtime::Runtime::new().unwrap();
